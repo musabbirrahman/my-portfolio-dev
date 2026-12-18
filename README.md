@@ -2,7 +2,7 @@
 
 Independent builder — digital products from zero to live.
 
-Live: https://musabbirrahman.vercel.app
+Live: https://musabbirrahman.dev
 
 ## What this is
 
@@ -33,7 +33,7 @@ Open http://localhost:3000.
 No calls, no meetings. The whole job runs in writing: (1) written brief and scope lock, (2) a staging link tested on real viewports, (3) zero-meeting iteration until verified.
 
 - Email: musabbirrahman.dev@gmail.com
-- Resume: https://musabbirrahman.vercel.app/Musabbir_Rahman_Resume.pdf
+- Resume: https://musabbirrahman.dev/Musabbir_Rahman_Resume.pdf
 - GitHub: https://github.com/musabbirrahman
 - LinkedIn: https://www.linkedin.com/in/musabbirrahman
 - Facebook: https://www.facebook.com/dev.musabbirrahman

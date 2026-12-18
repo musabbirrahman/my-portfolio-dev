@@ -195,7 +195,7 @@ hover:bg-white/[0.06] transition-colors">
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                 <span className="ml-2 flex-1 max-w-[240px] mx-auto rounded-full bg-white/[0.05] px-3 py-1 text-[11px] text-neutral-400 text-center truncate">
-                  musabbirrahman.vercel.app/demos/landing
+                  musabbirrahman.dev/demos/landing
                 </span>
               </div>
               <Image

@@ -8,7 +8,7 @@ import { Analytics } from "@vercel/analytics/next";
  * returning visitor never flashes the wrong theme. The old Navbar
  * and Footer stay in the repo, unused. */
 export const metadata = {
-  metadataBase: new URL("https://musabbirrahman.vercel.app"),
+  metadataBase: new URL("https://musabbirrahman.dev"),
   alternates: {
     canonical: "/",
   },
@@ -19,7 +19,7 @@ export const metadata = {
     title: "Musabbir Rahman — Independent Builder",
     description:
       "Designing and engineering digital products from zero to live.",
-    url: "https://musabbirrahman.vercel.app",
+    url: "https://musabbirrahman.dev",
     siteName: "Musabbir Rahman",
     images: [
       {
@@ -51,7 +51,7 @@ const PERSON_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Musabbir Rahman",
-  url: "https://musabbirrahman.vercel.app/",
+  url: "https://musabbirrahman.dev/",
   jobTitle: "Independent Builder",
   description:
     "Independent builder from Jamalpur, Bangladesh. Founder of GolpoNeer — a calm, free home for Bangla and English stories.",
