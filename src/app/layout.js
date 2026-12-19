@@ -12,13 +12,13 @@ export const metadata = {
   alternates: {
     canonical: "/",
   },
-  title: "Musabbir Rahman — Independent Builder",
+  title: "Musabbir Rahman — Web Developer & Independent Builder",
   description:
-    "Independent builder from Jamalpur, Bangladesh. I design and engineer digital products from zero to live — fast, mobile-first web applications, verified on twelve viewports before they ship.",
+    "Web developer and independent builder based in Jamalpur, Bangladesh. Founder of GolpoNeer — a calm, free home for Bangla and English stories.",
   openGraph: {
-    title: "Musabbir Rahman — Independent Builder",
+    title: "Musabbir Rahman — Web Developer & Independent Builder",
     description:
-      "Designing and engineering digital products from zero to live.",
+      "Web developer and independent builder based in Jamalpur, Bangladesh. Founder of GolpoNeer.",
     url: "https://musabbirrahman.dev",
     siteName: "Musabbir Rahman",
     images: [
@@ -26,7 +26,7 @@ export const metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Musabbir Rahman — Independent Builder",
+        alt: "Musabbir Rahman — Web Developer & Independent Builder",
       },
     ],
     locale: "en_US",
@@ -34,8 +34,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Musabbir Rahman — Independent Builder",
-    description: "Designing and engineering digital products from zero to live.",
+    title: "Musabbir Rahman — Web Developer & Independent Builder",
+    description:
+      "Web developer and independent builder based in Jamalpur, Bangladesh. Founder of GolpoNeer.",
     images: ["/og-image.jpg"],
   },
   verification: {
@@ -50,11 +51,17 @@ export const metadata = {
 const PERSON_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://musabbirrahman.dev/#person",
   name: "Musabbir Rahman",
   url: "https://musabbirrahman.dev/",
-  jobTitle: "Independent Builder",
+  jobTitle: "Web Developer & Independent Builder",
   description:
-    "Independent builder from Jamalpur, Bangladesh. Founder of GolpoNeer — a calm, free home for Bangla and English stories.",
+    "Web developer and independent builder based in Jamalpur, Bangladesh. Founder of GolpoNeer — a calm, free home for Bangla and English stories.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Jamalpur",
+    addressCountry: "BD",
+  },
   sameAs: [
     "https://github.com/musabbirrahman",
     "https://www.linkedin.com/in/musabbirrahman",
