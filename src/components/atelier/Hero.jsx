@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 /* The Statement Hero — the Atelier (demo 2026-11-14).
  * Headline + two CTAs only. The hero rule stands: no subheadline,
  * no product deck, no GolpoNeer in the hero — the deck lives below,
@@ -14,9 +16,19 @@ export default function Hero() {
       <div aria-hidden="true" className="fog-layer" />
       <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24 lg:pt-28">
       <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-faint">
-          Musabbir Rahman — Portfolio
-        </p>
+        <div className="flex items-center gap-3.5 sm:gap-4">
+          <Image
+            src="/musabbir-rahman.jpg"
+            alt="Musabbir Rahman"
+            width={64}
+            height={64}
+            preload
+            className="h-14 w-14 shrink-0 rounded-full border border-hairline bg-card object-cover sm:h-16 sm:w-16"
+          />
+          <p className="min-w-0 font-mono text-[11px] uppercase tracking-[0.25em] text-ink-faint">
+            Musabbir Rahman — Portfolio
+          </p>
+        </div>
         <h1 className="mt-6 max-w-4xl text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink sm:text-7xl lg:text-[5.2rem]">
           Designing and engineering digital products from{" "}
           <em className="font-serif font-medium italic tracking-normal text-ink">

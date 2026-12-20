@@ -54,6 +54,7 @@ const PERSON_JSON_LD = {
   "@id": "https://musabbirrahman.dev/#person",
   name: "Musabbir Rahman",
   url: "https://musabbirrahman.dev/",
+  image: "https://musabbirrahman.dev/musabbir-rahman.jpg",
   jobTitle: "Web Developer & Independent Builder",
   description:
     "Web developer and independent builder based in Jamalpur, Bangladesh. Founder of GolpoNeer — a calm, free home for Bangla and English stories.",
