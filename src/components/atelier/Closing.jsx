@@ -171,7 +171,15 @@ export default function Closing() {
               <CopyEmail />
             </div>
             <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint">
-              Jamalpur, Bangladesh · GMT+6 · Open for projects
+              Jamalpur, Bangladesh · GMT+6 · Open for projects ·{" "}
+              <a
+                href="https://musabbirrahman.me"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ink-soft underline decoration-hairline underline-offset-4 transition-colors hover:text-ink"
+              >
+                About me
+              </a>
             </p>
           </div>
           <InquiryCard />
