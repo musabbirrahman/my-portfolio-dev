@@ -4,16 +4,18 @@ import { useEffect, useRef, useState } from "react";
 
 /* Live Product Deck — the Atelier (demo 2026-11-14).
  * The deck lives BELOW the hero (the hero rule: headline + CTAs
- * only). Three tactile cards visitors can touch right away:
+ * only). Four tactile cards visitors can touch right away:
  * 1) GolpoNeer Live Pulse — real numbers, Bangla/English toggle.
  * 2) Sweet Cravings Checkout — a working mini-preview of the
  *    order flow (no real order is placed).
- * 3) Viewport Stress-Test — a live slider, 320px to 1440px.
+ * 3) SOROLIK Storefront Preview — interactive category switch of
+ *    the live test-first fashion boutique storefront.
+ * 4) Viewport Stress-Test — a live slider, 320px to 1440px.
  * Pulse numbers are LIVE (added 2026-11-14): fetched from
  * GolpoNeer's public API on every page load, same query the
  * old GolpoNeerLiveStats strip used. The baked-in numbers below
- * are the fallback — verified live 2026-11-14 (38 / 511 /
- * 1,139,932) — shown first, kept if the fetch fails. */
+ * are the fallback — verified live 2026-12-26 (60 / 677 /
+ * 1,347,866) — shown first, kept if the fetch fails. */
 
 function Card({ children, className = "" }) {
   return (
@@ -39,7 +41,7 @@ function Eyebrow({ children }) {
  * reads public data. */
 const SUPABASE_URL = "https://gwqngoywcupkytyxukfu.supabase.co/rest/v1";
 const PUBLISHABLE_KEY = "sb_publishable_zynfKNRZXjfZSFX6dVrdhg_mimIkF1h";
-const FALLBACK_STATS = { stories: 38, chapters: 511, words: 1139932 };
+const FALLBACK_STATS = { stories: 60, chapters: 677, words: 1347866 };
 
 function parseTotal(contentRange) {
   if (!contentRange) return null;
@@ -82,11 +84,13 @@ function PulseCard() {
         const stories = parseTotal(storiesRes.headers.get("content-range"));
         const chapters = await chaptersRes.json();
         if (!Array.isArray(chapters)) return;
+        const chaptersTotal =
+          parseTotal(chaptersRes.headers.get("content-range")) ?? chapters.length;
         const words = chapters.reduce((sum, c) => sum + (c.word_count || 0), 0);
         if (cancelled) return;
         setStats({
           stories: stories ?? FALLBACK_STATS.stories,
-          chapters: chapters.length,
+          chapters: chaptersTotal,
           words,
         });
       } catch {
@@ -168,6 +172,11 @@ function PulseCard() {
           ? "আপনার গল্প পর্বে পর্বে প্রকাশ করুন।"
           : "publish your story chapter by chapter."}
       </p>
+      <p className="mt-3 text-xs leading-relaxed text-ink-soft">
+        {bn
+          ? "সংকলন (শীতের গল্প), ২৭টি ব্যাজ, লিডারবোর্ড ও দ্বিভাষিক বুক গাইড।"
+          : "Anthologies, 27 achievement badges, leaderboard, and bilingual book guides."}
+      </p>
       <div className="mt-auto pt-4">
         <a
           href="https://golponeer.com"
@@ -241,6 +250,87 @@ function CheckoutCard() {
       >
         Visit the live store ↗
       </a>
+    </Card>
+  );
+}
+
+/* --- 3 · SOROLIK Storefront Preview --- */
+const SOROLIK_PREVIEW = [
+  {
+    cat: "Shirts",
+    name: "Seoul Boxy Poplin Shirt (Demo)",
+    price: "৳1,450",
+    meta: "Korean style",
+    sizes: "M · L · XL",
+  },
+  {
+    cat: "Trousers",
+    name: "Double-Pleat Wide Trouser (Demo)",
+    price: "৳1,650",
+    meta: "Korean style",
+    sizes: "30 · 32 · 34",
+  },
+  {
+    cat: "Co-ords",
+    name: "Stone Linen-Blend Co-ord Pair (Demo)",
+    price: "৳2,390",
+    meta: "Korean style",
+    sizes: "M · L · XL",
+  },
+];
+
+function SorolikCard() {
+  const [cat, setCat] = useState("Shirts");
+  const active = SOROLIK_PREVIEW.find((item) => item.cat === cat) ?? SOROLIK_PREVIEW[0];
+  return (
+    <Card>
+      <Eyebrow>SOROLIK · Storefront Preview</Eyebrow>
+      <h3 className="mt-2 text-xl font-extrabold tracking-[-0.02em] text-ink">SOROLIK (সরলিক)</h3>
+      <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+        A live fashion boutique storefront launched test-first — website first, physical shop only if the test passes.
+      </p>
+      <div className="mt-5 rounded-xl border border-hairline bg-paper p-4">
+        <div className="grid grid-cols-3 gap-1.5">
+          {SOROLIK_PREVIEW.map((item) => (
+            <button
+              key={item.cat}
+              type="button"
+              onClick={() => setCat(item.cat)}
+              aria-pressed={cat === item.cat}
+              className={`rounded-full py-1.5 text-[12px] font-bold transition-colors ${
+                cat === item.cat
+                  ? "bg-signal text-white"
+                  : "border border-hairline bg-card text-ink-soft hover:text-ink"
+              }`}
+            >
+              {item.cat}
+            </button>
+          ))}
+        </div>
+        <div className="mt-3 rounded-lg border border-hairline bg-card px-3 py-2.5">
+          <div className="flex items-start justify-between gap-2">
+            <span className="min-w-0 text-sm font-semibold text-ink">{active.name}</span>
+            <span className="shrink-0 font-mono text-sm font-bold tabular-nums text-ink">{active.price}</span>
+          </div>
+          <div className="mt-1.5 flex items-center justify-between gap-2 font-mono text-[11px] text-ink-faint">
+            <span>{active.meta}</span>
+            <span className="shrink-0">{active.sizes}</span>
+          </div>
+        </div>
+        <p className="mt-3 text-center font-mono text-[11px] leading-relaxed text-ink-faint">
+          COD nationwide · Jamalpur ৳70 · 72h exchange
+        </p>
+      </div>
+      <div className="mt-auto pt-4">
+        <a
+          href="https://sorolik.musabbirrahman.workers.dev"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-block text-sm font-bold text-signal hover:underline"
+        >
+          Visit SOROLIK storefront ↗
+        </a>
+      </div>
     </Card>
   );
 }
@@ -340,9 +430,10 @@ export default function ProductDeck() {
           ৳750 total touched the + button (0px gap), and "1.1M+" sat
           in a 51px cell with zero margin. Stacked, each card gets
           the full width and all three breathe. */}
-      <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <PulseCard />
         <CheckoutCard />
+        <SorolikCard />
         <StressCard />
       </div>
     </section>

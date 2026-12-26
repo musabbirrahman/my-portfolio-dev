@@ -22,11 +22,11 @@ const SHOWCASES = [
     problem:
       "Bangla readers had no calm, modern home for stories — and writers had nowhere free to publish chapter by chapter.",
     decision:
-      "A bilingual Bangla/English reading engine on Supabase, with a genre taxonomy, chapter-by-chapter publishing, and a prerender layer so Google can read a client-side app.",
+      "A bilingual Bangla/English reading engine on Supabase with chapter-by-chapter publishing, Keepsakes, reading streaks, comments/follows, and a prerender layer so Google can read a client-side app. Also ships anthologies (first: Winter Stories, open), 27 achievement badges, a leaderboard, and bilingual book guides.",
     outcome:
-      "38 stories, 511 chapters, 1,139,932 words live — reading and writing free, forever.",
+      "60+ stories, 677+ chapters, 1,347,866 words live — real original writers publishing complete novels alongside Bangla and English classics, free forever.",
     stack: ["Vite", "React", "TypeScript", "Supabase", "Vercel", "Prerender"],
-    arch: "Vite SPA behind a server-built prerender for crawlers (full chapter text stays out of the index by decision — only a ~300-char excerpt). Stories, chapters and keepsakes live in Supabase; covers go through Cloudflare image resizing. Turnstile CAPTCHA on auth. Verified by hand on twelve viewports, 320 to 1920.",
+    arch: "Vite SPA behind a server-built prerender for crawlers (full chapter text stays out of the index by decision — only a ~300-char excerpt). Stories, chapters, keepsakes, anthologies, 27 achievement badges, leaderboard, reading streaks, comments/follows, and bilingual book guides live on Supabase; covers go through Cloudflare image resizing. Turnstile CAPTCHA on auth. Verified by hand on twelve viewports, 320 to 1920.",
     frame: "reader",
   },
   {
@@ -47,7 +47,23 @@ const SHOWCASES = [
   },
   {
     id: "03",
-    arcana: "III — The Artisan",
+    arcana: "III — The Tailor",
+    title: "SOROLIK",
+    url: "https://sorolik.musabbirrahman.workers.dev",
+    tag: "Fashion boutique e-commerce storefront — SOROLIK (সরলিক), built and operated test-first",
+    problem:
+      "Opening a physical clothing shop first locks capital into rent and inventory before knowing what buyers actually want.",
+    decision:
+      "A test-first online fashion storefront built and operated on Next.js, OpenNext, Cloudflare Workers, and Supabase — bilingual Bangla/English navigation, five apparel and carry categories, featured capsules, size/colour variants, shopping bag, parcel tracking, and nationwide Cash on Delivery with 72-hour exchange.",
+    outcome:
+      "Live as a test-first storefront with opening demo capsules and full browse-to-bag flows — website first, physical shop only if the online test passes.",
+    stack: ["Next.js", "OpenNext", "Cloudflare Workers", "Supabase", "Cash on Delivery"],
+    arch: "Next.js storefront deployed on Cloudflare Workers via OpenNext, with product imagery served from Supabase Storage. Bilingual English and Bangla catalog covering Shirts, Trousers, Co-ord Sets, Tees & Tops, and Bags & Carry, with featured capsules, Complete the Look pairings, search, shopping bag, parcel tracking, and policy pages (delivery, 72-hour exchange, refund, privacy). Built and operated test-first before committing to a physical shop.",
+    frame: "boutique",
+  },
+  {
+    id: "04",
+    arcana: "IV — The Artisan",
     title: "Responsive Lab",
     url: "/demos/layout-fix",
     tag: "Hands-on engineering demo — how CSS architecture prevents overflow",
@@ -63,11 +79,27 @@ const SHOWCASES = [
   },
 ];
 
+const BOUTIQUE_ITEMS = {
+  Shirts: [
+    ["Seoul Boxy Poplin Shirt (Demo)", "৳1,450"],
+    ["Relaxed Textured Camp Shirt (Demo)", "৳1,390"],
+  ],
+  Trousers: [
+    ["Double-Pleat Wide Trouser (Demo)", "৳1,650"],
+    ["High-Waist Drape Trouser (Demo)", "৳1,490"],
+  ],
+  "Co-ords": [
+    ["Stone Linen-Blend Co-ord Pair (Demo)", "৳2,390"],
+    ["Charcoal Everyday Co-ord Set (Demo)", "৳2,490"],
+  ],
+};
+
 function Frame({ kind }) {
   /* One piece of state, only for the store toggle (added 2026-11-14):
      it sits above the early returns so the hook runs on every render
      for every frame kind. Nothing else in this file changed shape. */
   const [pay, setPay] = useState("bKash");
+  const [cat, setCat] = useState("Shirts");
 
   if (kind === "reader") {
     return (
@@ -131,6 +163,43 @@ function Frame({ kind }) {
               {m}
             </button>
           ))}
+        </div>
+      </div>
+    );
+  }
+  if (kind === "boutique") {
+    const items = BOUTIQUE_ITEMS[cat] ?? BOUTIQUE_ITEMS.Shirts;
+    return (
+      <div className="rounded-xl border border-hairline bg-paper p-5">
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">sorolik · storefront · সরলিক</p>
+        <div className="mt-4 grid grid-cols-3 gap-2">
+          {["Shirts", "Trousers", "Co-ords"].map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCat(c)}
+              aria-pressed={cat === c}
+              className={
+                cat === c
+                  ? "rounded-full bg-signal py-2 text-center text-[12px] font-bold text-white"
+                  : "rounded-full border border-hairline py-2 text-center text-[12px] font-bold text-ink transition-colors hover:border-ink-faint"
+              }
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 space-y-3">
+          {items.map(([name, price]) => (
+            <div key={name} className="flex items-center justify-between gap-3 rounded-lg border border-hairline bg-card px-3 py-2.5">
+              <span className="min-w-0 text-sm font-semibold text-ink">{name}</span>
+              <span className="shrink-0 font-mono text-sm font-bold tabular-nums text-ink">{price}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3 font-mono text-[11px]">
+          <span className="text-ink-faint">COD · Jamalpur ৳70 · Nationwide ৳120</span>
+          <span className="font-bold text-ink-soft">Test-first launch</span>
         </div>
       </div>
     );
@@ -234,7 +303,7 @@ export default function Showcases() {
     <section id="work" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20 sm:px-6">
       <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-faint">Selected Work</p>
       <h2 className="mt-2 max-w-2xl text-3xl font-extrabold tracking-[-0.02em] text-ink sm:text-4xl">
-        Three flagships. <em className="font-serif font-medium italic">Full stories.</em>
+        Four flagships. <em className="font-serif font-medium italic">Full stories.</em>
       </h2>
       <div className="mt-10">
         {SHOWCASES.map((s) => (

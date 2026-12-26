@@ -16,13 +16,14 @@ export const projectsData = [
     idea:
       "Stories deserve a quiet nest, not a noisy feed. GolpoNeer (গল্পনীড় — a nest for stories) is a free place on the web to read and publish stories in Bangla and English, one chapter at a time. No ads inside stories, no locked chapters, nothing complicated — just a clean, calm place to read and write. It is for readers and writers equally: a reader finds their next story, and a writer finds their first readers.",
     longDescription:
-      "GolpoNeer is a live bilingual story platform for reading and publishing stories in Bangla and English, chapter by chapter. It holds 38 published stories and 511 chapters — over 1.1 million words — mixing Bangla classics, English classics, and original writing. Readers browse by genre, shelf, author, or tag, keep a library with reading progress, and turn a favourite passage into a shareable keepsake card. Writers publish their own stories chapter by chapter with a rich-text editor. The whole site is built to stay clean and calm: reading and writing are free forever, there are no ads inside stories, and no chapter is ever locked. It was built with AI-assisted development — I directed the build, tested every release, handled publishing and SEO, and operate the live site. It is not presented as hand-written code.",
+      "GolpoNeer is a live bilingual story platform for reading and publishing stories in Bangla and English, chapter by chapter. It holds 60+ published stories and 677+ chapters — over 1.3 million words — mixing Bangla classics, English classics, and complete novels by original writers. Readers browse by genre, shelf, author, or tag, keep a library with reading progress, and turn a favourite passage into a shareable keepsake card. It also includes anthologies (starting with Winter Stories, open for submissions), 27 achievement badges, a leaderboard, comments and follows, reading streaks, and bilingual book guides. Writers publish their own stories chapter by chapter with a rich-text editor. The whole site is built to stay clean and calm: reading and writing are free forever, there are no ads inside stories, and no chapter is ever locked. It was built with AI-assisted development — I directed the build, tested every release, handled publishing and SEO, and operate the live site. It is not presented as hand-written code.",
     features: [
       "Read and publish in Bangla and English, chapter by chapter",
-      "38 stories and 511 chapters — over 1.1 million published words",
+      "60+ stories and 677+ chapters — over 1.3 million published words, including complete original novels",
+      "Anthologies (Winter Stories open), 27 achievement badges, leaderboard, and bilingual book guides",
       "Discover by genre, shelf, author, and tag, with search",
       "Keepsakes: turn a favourite passage into a shareable quote card",
-      "Library with reading progress, Following, and Finished tracking",
+      "Library with reading progress, reading streaks, comments, and follows",
       "Writer dashboard with a rich-text chapter editor",
       "Free forever — no ads in stories, no locked chapters",
     ],
@@ -67,6 +68,30 @@ export const projectsData = [
   },
   {
     id: "PRJ-03",
+    slug: "sorolik",
+    title: "SOROLIK (সরলিক)",
+    shortDescription:
+      "A live fashion boutique e-commerce storefront built and operated by Musabbir — launched test-first (website first, physical shop only if the online test passes).",
+    idea:
+      "Opening a physical fashion shop before validating demand ties up capital in rent and inventory. SOROLIK (সরলিক — Simple, Clean, Everyday) flips the order: launch the online storefront first, let buyers browse clean everyday essentials in Bangla and English, and only move to a physical shop if the test passes.",
+    longDescription:
+      "SOROLIK (সরলিক) is a live fashion boutique e-commerce storefront built and operated by Musabbir, launched test-first with opening demo capsules ahead of any physical shop decision. Curated in Jamalpur for nationwide Cash on Delivery across Bangladesh (Jamalpur ৳70, nationwide ৳120) with a 72-hour exchange policy, the bilingual storefront organizes Shirts, Trousers, Co-ord Sets, Tees & Tops, and Bags & Carry with Men and Women browsing, Featured Capsules (Seoul Everyday and Drop 01 demo pieces), Complete the Look pairings, size and colour variants, search, shopping bag, parcel tracking, and full policy pages.",
+    features: [
+      "Test-first launch: live website first, physical shop only if the online test passes",
+      "Bilingual English and Bangla storefront curated in Jamalpur",
+      "Five categories: Shirts, Trousers, Co-ord Sets, Tees & Tops, and Bags & Carry",
+      "Featured Capsules (Seoul Everyday, Drop 01 demo pieces) and Complete the Look pairings",
+      "Men and Women browsing with size and colour variants",
+      "Search, shopping bag, and parcel tracking",
+      "Nationwide Cash on Delivery (Jamalpur ৳70, nationwide ৳120) and 72-hour exchange",
+      "Delivery, 72h Exchange, Refund, and Privacy policy pages",
+    ],
+    tech: ["Next.js", "OpenNext", "Cloudflare Workers", "Supabase"],
+    liveLink: "https://sorolik.musabbirrahman.workers.dev",
+    status: "DEPLOYED",
+  },
+  {
+    id: "PRJ-04",
     slug: "responsive-lab",
     title: "Responsive Lab",
     shortDescription:
@@ -97,7 +122,7 @@ export const projectsData = [
     status: "DEPLOYED",
   },
   {
-    id: "PRJ-04",
+    id: "PRJ-05",
     slug: "landing-page-demo",
     hideFromGrid: true,
     title: "Landing Page Demo",
@@ -119,7 +144,7 @@ export const projectsData = [
     status: "DEPLOYED",
   },
   {
-    id: "PRJ-05",
+    id: "PRJ-06",
     slug: "layout-fix-demo",
     hideFromGrid: true,
     title: "Layout Fix Demo",
