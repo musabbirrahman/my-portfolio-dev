@@ -69,6 +69,8 @@ const PERSON_JSON_LD = {
     "https://musabbirrahman.medium.com",
     "https://x.com/MusabbirRahman0",
     "https://www.facebook.com/dev.musabbirrahman",
+    "https://musabbirrahman.me",
+    "https://golponeer.com/authors/golponeer",
   ],
   affiliation: {
     "@type": "Organization",

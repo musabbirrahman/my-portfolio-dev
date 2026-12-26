@@ -10,6 +10,7 @@ const PROFILES = [
   { label: "Facebook", href: "https://www.facebook.com/dev.musabbirrahman" },
   { label: "X", href: "https://x.com/MusabbirRahman0" },
   { label: "Medium", href: "https://medium.com/@musabbirrahman" },
+  { label: "Biography", href: "https://musabbirrahman.me" },
   { label: "Resume", href: "/Musabbir_Rahman_Resume.pdf", external: true },
 ];
 
